@@ -145,15 +145,30 @@ export default function ClientScripts() {
           function updateCalc() {
             const n = parseInt(slider.value, 10);
             scaleValue.textContent = n;
-            const weeks = Math.max(1, Math.round(1 + n * 0.28));
-            const cost = Math.round((500 + n * 45) / 25) * 25;
-            const team = Math.max(1, Math.round(1 + n / 28));
+            const weeks = Math.max(1, Math.ceil(n / 10));
+            const cost = n * 15;
+            const team = Math.max(1, Math.ceil(n / 35));
             timeSaved.textContent = weeks + (weeks === 1 ? " week" : " weeks");
             costSaved.textContent = "$" + cost.toLocaleString();
             hiresSaved.textContent = team + (team === 1 ? " person" : " people");
           }
           slider.addEventListener("input", updateCalc);
           updateCalc();
+
+          // ---------- Scroll to top button ----------
+          const scrollTopBtn = document.getElementById("scrollToTopBtn");
+          if (scrollTopBtn) {
+            window.addEventListener("scroll", () => {
+              if (window.scrollY > 400) {
+                scrollTopBtn.classList.add("visible");
+              } else {
+                scrollTopBtn.classList.remove("visible");
+              }
+            });
+            scrollTopBtn.addEventListener("click", () => {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          }
         
   }, []);
 
