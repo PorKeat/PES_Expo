@@ -146,7 +146,7 @@ export default function ClientScripts() {
             const n = parseInt(slider.value, 10);
             scaleValue.textContent = n;
             const weeks = Math.max(1, Math.ceil(n / 10));
-            const cost = n * 15;
+            const cost = n * 50;
             const team = Math.max(1, Math.ceil(n / 35));
             timeSaved.textContent = weeks + (weeks === 1 ? " week" : " weeks");
             costSaved.textContent = "$" + cost.toLocaleString();
